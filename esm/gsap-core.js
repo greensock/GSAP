@@ -2404,6 +2404,15 @@ export var Timeline = /*#__PURE__*/function (_Animation) {
   };
 
   _proto2.remove = function remove(child) {
+    var _this2 = this;
+
+    if (_isArray(child)) {
+      child.forEach(function (obj) {
+        return _this2.remove(obj);
+      });
+      return this;
+    }
+
     if (_isString(child)) {
       return this.removeLabel(child);
     }
