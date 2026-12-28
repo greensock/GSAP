@@ -1067,11 +1067,11 @@
 
         if (v.length === 9) {
           a = parseInt(v.substr(1, 6), 16);
-          return [a >> 16, a >> 8 & _255, a & _255, parseInt(v.substr(7), 16) / 255];
+          a = [a >> 16, a >> 8 & _255, a & _255, parseInt(v.substr(7), 16) / 255];
+        } else {
+          v = parseInt(v.substr(1), 16);
+          a = [v >> 16, v >> 8 & _255, v & _255];
         }
-
-        v = parseInt(v.substr(1), 16);
-        a = [v >> 16, v >> 8 & _255, v & _255];
       } else if (v.substr(0, 3) === "hsl") {
         a = wasHSL = v.match(_strictNumExp);
 
