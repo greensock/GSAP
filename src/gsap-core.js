@@ -1763,6 +1763,10 @@ export class Timeline extends Animation {
 	}
 
 	remove(child) {
+		if (_isArray(child)) {
+			child.forEach(obj => this.remove(obj));
+			return this;
+		}
 		if (_isString(child)) {
 			return this.removeLabel(child);
 		}
