@@ -597,7 +597,7 @@ let _config = {
 				l--;
 				func = p => {
 					p *= l;
-					let i = Math.min(il, ~~p);
+					let i = Math.max(0, Math.min(il, ~~p));
 					return interpolators[i](p - i);
 				};
 				progress = end;
